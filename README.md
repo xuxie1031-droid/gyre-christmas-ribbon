@@ -1,7 +1,7 @@
 # Gyre Christmas Ribbon: untie the bow and clear the ribbon with your own robot arm
 
 <p align="center">
-  <a href="docs/media/giftbox_grid8x8.mp4"><img src="docs/media/grid_poster.jpg" width="100%" alt="The program on eight robots in simulation"></a>
+  <a href="docs/media/giftbox_grid8x8.mp4"><img src="docs/media/giftbox_grid8x8.webp" width="100%" alt="The program on eight robots in simulation"></a>
 </p>
 
 Ribbon manipulation on a gift box: a code-as-policy program unties the bow and clears the ribbon off the lid. It
@@ -10,7 +10,7 @@ loose ribbon away. It is plain Python on perception and motion primitives, not a
 the program, the simulated cell it is validated in, the tools to bring in your own arm, and the interfaces to deploy
 it.
 
-<sub>Video: rendered from simulation, real time. Added for the video only: the cleared ribbon is helped to drop to the
+<sub>Video: rendered from simulation, real time (click for the full-resolution video). Added for the video only: the cleared ribbon is helped to drop to the
 table, and the bottom row (Unitree G1 + Sharpa Wave hand, not part of this release) uses a grasp assist and its own
 hand-tilt rule. Three of that row's sweeps use lid sweep v2, which is included here as an opt-in variant.</sub>
 
@@ -76,20 +76,32 @@ Simulation results. Box envelope: the range of box height, length and rotation o
 (nominal box 16 x 10.5 x 9.6 cm). Full episodes: the release program at the envelope's extremes, passed / finished;
 passed = untied, lid at most 10 % covered, no penetration.
 
-| arm + gripper | config | mount | what the config adapts | checks | box envelope H / L / rotation | full episodes |
-|---|---|---|---|---|---|---|
-| UR5e + Robotiq 2F-85 (reference) | `ur5e` | robot stand | nothing | pass | 6.5–18 / 12–26 cm / ±50° | 6/6 |
-| Kinova Gen3 + 2F-85 | `gen3` | robot stand | 2F-85 on the flange | pass | 6.5–18 / 12–26 cm / ±40° | 6/6 |
-| xArm7 + 2F-85 | `xarm7_2f85` | robot stand | 2F-85 instead of the stock gripper (its model's pads stop 1–5 mm apart) | pass | 6.5–18 / 12–26 cm / ±40° | 6/6 |
-| Franka Panda | `panda` | robot stand | fingertip collision shaped like the real tips (the URDF's spheres reach 4 mm past them); tail grasped 4 mm higher | pass | 6.5–18 / 12–26 cm / ±40° | 9/10 (2 sim stalls) |
-| i2rt YAM | `yam` | 12 cm pedestal | fingertip bodies as fingers; tail grasped 6 mm higher | pass | 6.5–18 / 12–26 cm / ±30° | 5/6 |
-| AgileX Piper | `piper` | 10 cm pedestal | adaptive approach tilt (≤ 25°); tail grasped 6 mm higher | pass | 6.5–15 / 12–20 cm / ±40° | 5/6 |
-| SO-101 | `so101` | 18 cm pedestal | gripper torque limits; one-sided jaw: fixed jaw on the tail-tip side, 10 mm offset | all but G1b | 6.5–15 / 12–22 cm / −30…+45° | 1/4 (2 sim stalls) |
+| arm + gripper | config | mount | box H / L (cm), rotation | full episodes |
+|---|---|---|---|---|
+| UR5e + 2F-85 | `ur5e` | robot stand | 6.5–18 / 12–26, ±50° | 6/6 |
+| Kinova Gen3 + 2F-85 | `gen3` | robot stand | 6.5–18 / 12–26, ±40° | 6/6 |
+| xArm7 + 2F-85 | `xarm7_2f85` | robot stand | 6.5–18 / 12–26, ±40° | 6/6 |
+| Franka Panda | `panda` | robot stand | 6.5–18 / 12–26, ±40° | 9/10 (2 stalls) |
+| i2rt YAM | `yam` | 12 cm pedestal | 6.5–18 / 12–26, ±30° | 5/6 |
+| AgileX Piper | `piper` | 10 cm pedestal | 6.5–15 / 12–20, ±40° | 5/6 |
+| SO-101 | `so101` | 18 cm pedestal | 6.5–15 / 12–22, −30…+45° | 1/4 (2 stalls) |
+
+What each config adapts; the program is the same for all:
+
+- `ur5e`: nothing; the reference arm (Robotiq 2F-85).
+- `gen3`: a 2F-85 on the flange.
+- `xarm7_2f85`: a 2F-85 instead of the stock gripper, whose model's pads stop 1–5 mm apart.
+- `panda`: real fingertip collision shape (URDF spheres overreach 4 mm); tail grasped 4 mm higher.
+- `yam`: the fingertip bodies as fingers; tail grasped 6 mm higher.
+- `piper`: adaptive approach tilt (up to 25°); tail grasped 6 mm higher.
+- `so101`: gripper torque limits; one-sided jaw: the fixed jaw on the tail-tip side, 10 mm offset.
+
+Static checks (`gyre-ribbon check`): every arm passes all gates, except gate G1b on the SO-101.
 
 Every episode untied the bow. Lid left covered: Panda L 12 cm (16.5 %), YAM L 26 cm (13 %), Piper L 20 cm (10.3 %),
 SO-101 H 15 cm (13 %), nominal (19.8 %) and +45° (28.8 %). On the four of these it was run on, the opt-in sweep v2 left
 2–8 % ([docs/sweep_v2.md](docs/sweep_v2.md)). Sim stall: the contact solver stopped advancing, a simulation artefact;
-listed, not counted.
+listed as stalls, not counted.
 
 `gyre-ribbon boundary <arm>` gives an arm's envelope and per-episode results; an arm not listed has not been validated.
 
@@ -97,7 +109,7 @@ listed, not counted.
 
 | path | what |
 |---|---|
-| `giftbox/program/` | the program (`unbox.py`, free parameters in `CapParams`); `sweep_v2.py`, the opt-in lid sweep |
+| `giftbox/program/` | the program (`unbox.py`, parameters in `CapParams`); opt-in `sweep_v2.py` |
 | `giftbox/perception/` | box and ribbon from RGB-D, any colours |
 | `giftbox/cell.py` | the interface between the program and a cell |
 | `giftbox/sim/` | the simulated cell: scene, ribbon and knot, cameras, touch, checks |
