@@ -60,6 +60,21 @@ deployment path unchanged.
   Simulation artefacts: the Piper and Panda L12 v2 runs logged brief contact-solver stalls (IPC CCD, at 32.8 s and
   24.3 s) and finished normally.
 
+- **SO-101, randomized scenes** (`so101_dra10.jsonl`, the same initial states for both): in two scenes (s1, s6) the
+  contact solver stalled before the sweep in both runs (a simulation artefact; listed, not counted). Of the other
+  eight, passed (untied, lid <= 10 % covered, valid): release 5/8, v2 8/8.
+
+| scene | lid left, release | lid left, v2 | note |
+|---|---|---|---|
+| s0 | 0.5 % | 0.8 % | |
+| s3 | 11.7 % | 0.7 % | release: 2.7 % at its last look, ribbon back on the lid by the end |
+| s4 | 1.1 % | 0.2 % | |
+| s5 | 19.8 % | 3.7 % | release: no progress after 1 stroke |
+| s7 | 5.1 % | 8.2 % | |
+| s8 | 4.5 % | 4.7 % | |
+| s11 | 0.0 % | 0.8 % | |
+| s12 | 31.5 %, knot kept | 4.2 % | three grasps did not release the knot in either run; in v2 a lid stroke loosened it (58.7 s) |
+
 ## Limits
 
 - Simulation only; no real robot has run either sweep.
