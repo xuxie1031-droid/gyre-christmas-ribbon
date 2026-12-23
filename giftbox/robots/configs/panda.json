@@ -1,0 +1,61 @@
+{
+ "name": "panda",
+ "urdf": "panda/panda_arm_hand_official_fingers.urdf",
+ "packages": {},
+ "arm_joints": [
+  "panda_joint1",
+  "panda_joint2",
+  "panda_joint3",
+  "panda_joint4",
+  "panda_joint5",
+  "panda_joint6",
+  "panda_joint7"
+ ],
+ "gripper": {
+  "type": "parallel",
+  "joints": [
+   "panda_finger_joint1",
+   "panda_finger_joint2"
+  ],
+  "open_m": 0.04,
+  "squeeze_N": 10.0,
+  "open_scale": 1.0625
+ },
+ "tcp": {
+  "link": "panda_hand",
+  "xyz": [
+   0,
+   0,
+   0.1034
+  ],
+  "rpy": [
+   0,
+   0,
+   0
+  ]
+ },
+ "fingers": [
+  "panda_rightfinger",
+  "panda_leftfinger"
+ ],
+ "finger_collision": "pads_geoms",
+ "hand_root": "panda_link8",
+ "wrist_camera": "reference",
+ "mount": {
+  "yaw_deg": -90
+ },
+ "home_q": [
+  0,
+  0,
+  0,
+  -1.57079,
+  0,
+  1.57079,
+  -0.7853
+ ],
+ "fold_yaw": true,
+ "policy": {
+  "grasp_dz_mm": 4.0
+ },
+ "_note": "Franka Panda + hand. URDF: Drake's franka_description panda_arm_hand.urdf (BSD-3-Clause, Toyota Research Institute / Drake developers) with each finger's collision replaced by three boxes of the official Franka fingertip shape (the Drake collision spheres overreach the real tip by ~4 mm); visuals are not used."
+}

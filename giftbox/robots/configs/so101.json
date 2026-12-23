@@ -1,0 +1,100 @@
+{
+ "name": "so101",
+ "model": "$MENAGERIE/robotstudio_so101/so101.xml",
+ "arm_joints": [
+  "shoulder_pan",
+  "shoulder_lift",
+  "elbow_flex",
+  "wrist_flex",
+  "wrist_roll"
+ ],
+ "gripper": {
+  "type": "jaw",
+  "joint": "gripper",
+  "closed": -0.1745,
+  "open": 1.2,
+  "kp": 20.0,
+  "force": 1.47,
+  "squeeze_N": 0.735,
+  "note": "LeRobot so_follower: gripper Max_Torque_Limit 50% (1.47 N m of 2.94), Overload_Torque 25% (0.735 N m sustained)"
+ },
+ "fingers": [
+  "moving_jaw_so101_v1",
+  "gripper"
+ ],
+ "pads": {
+  "meet_names": {
+   "left": [
+    "moving_jaw_box2",
+    "moving_jaw_box3"
+   ],
+   "right": [
+    "fixed_jaw_box4",
+    "fixed_jaw_box5",
+    "fixed_jaw_box6",
+    "fixed_jaw_box7"
+   ]
+  },
+  "size": [
+   0.004,
+   0.001,
+   0.003
+  ],
+  "to_tip": "per_finger",
+  "note": "real-fit (12-13): pads 8 mm wide like the model's own fingertip boxes (moving_jaw_box2, fixed_jaw_box4; CAD tip width 8-10 mm), from 3 mm above the pinch (the real flush faces end 2.1 mm (fixed) to 4.9 mm (moving) above it; 3 mm keeps compat G4's +-3 mm) to each finger's own tip (CAD: real jaws touch only over the tip); the old 18 x 18 mm pads ran 3 mm past the moving jaw. pinch_clip_h 0.009 keeps the pinch where the old pads put it",
+  "pinch_clip_h": 0.009
+ },
+ "hand_root": "gripper",
+ "home_q": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "effort": 2.94,
+ "kp": [
+  50,
+  50,
+  50,
+  50,
+  50
+ ],
+ "kv": [
+  3.125,
+  3.125,
+  3.125,
+  3.125,
+  3.125
+ ],
+ "wrist_camera": {
+  "model_camera": "wrist_cam",
+  "width": 640,
+  "height": 480
+ },
+ "mount": {
+  "xyz": [
+   -0.05,
+   -0.24,
+   -0.00784
+  ],
+  "yaw_deg": -90.0,
+  "on_stand": false
+ },
+ "capture": {
+  "xyz": [
+   -0.0953,
+   -0.4298,
+   0.05216
+  ]
+ },
+ "approach_tilt_deg": 0.0,
+ "policy": {
+  "place_dx": 0.04,
+  "place_dy": 0.03,
+  "grasp_side": 1.0,
+  "grasp_dn_mm": 10.0,
+  "grasp_dz_mm": -3.0
+ },
+ "policy_note": "12-13 pilot 2 (p2a): fixed jaw on the tip side, hand 10.0 mm toward the fixed jaw, -3.0 mm deeper"
+}

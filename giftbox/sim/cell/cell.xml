@@ -1,0 +1,73 @@
+<mujoco model="giftbox_cell">
+  <!-- The reference cell: a table, a robot stand, a calibrated scene camera and the cell's lighting. No robot: the arm
+       comes from a robot config (robot_configs/; the reference is ur5e.json, Menagerie UR5e + Robotiq 2F-85) and is
+       mounted by robots.swap_robot. scene_full4.compose fills the two marked places with the gift box. Frame: the
+       stand top (robot base) at the origin, the table in front of it along -y, its top at z = -0.18784392. -->
+  <compiler angle="radian" autolimits="true" inertiafromgeom="auto"/>
+  <option timestep=".002" integrator="implicitfast" cone="elliptic" iterations="80" solver="Newton"/>
+  <default>
+    <geom friction="0.8 0.01 0.001" solref="0.008 1" solimp="0.95 0.99 0.001"/>
+    <default class="scene_visual">
+      <geom contype="0" conaffinity="0" group="2" mass="0"/>
+    </default>
+    <default class="scene_collision">
+      <geom group="3" rgba="0.4 0.5 0.6 0" density="600"/>
+    </default>
+  </default>
+  <visual>
+    <global offwidth="1600" offheight="1000" azimuth="125" elevation="-20"/>
+    <quality shadowsize="4096" offsamples="4"/>
+    <headlight ambient="0.65 0.65 0.65" diffuse="0.45 0.45 0.45" specular="0.15 0.15 0.15" active="1"/>
+    <map znear="0.001" zfar="30" shadowclip="5"/>
+  </visual>
+  <statistic center="0 -0.35 -0.1" extent="2.8"/>
+  <asset>
+    <texture name="sky" type="skybox" builtin="flat" rgb1="0.75 0.77 0.78" width="256" height="1536"/>
+    <!-- table cloth: green-grey with a fine random speckle (colour and spread of a woven cloth) -->
+    <texture name="cloth" type="2d" builtin="flat" rgb1="0.452 0.52 0.482" mark="random" random="0.35"
+             markrgb="0.36 0.42 0.39" width="512" height="512"/>
+    <material name="cloth" texture="cloth" texrepeat="6 3" specular="0" shininess="0"/>
+    <material name="cloth_side" rgba="0.22 0.226 0.222 1" specular="0" shininess="0"/>
+    <material name="metal" rgba="0.57 0.6 0.61 1" specular="0.7" shininess="0.25"/>
+    <material name="dark" rgba="0.23 0.25 0.26 1" specular="0.1" shininess="0.25"/>
+    <material name="floor" rgba="0.61 0.62 0.59 1" specular="0.1" shininess="0.25"/>
+    <!-- gift-box assets -->
+  </asset>
+  <worldbody>
+    <light name="ceiling" pos="-0.5 -0.5 2.5" dir="0.1 0.1 -1" directional="true" diffuse="0.35 0.35 0.35" specular="0.15 0.15 0.15" castshadow="false"/>
+    <light name="fill" pos="1 -2 1.6" dir="-0.2 0.4 -1" directional="true" diffuse="0.16 0.16 0.16" specular="0.05 0.05 0.05" castshadow="false"/>
+    <geom name="floor_visual" type="plane" pos="0 0 -0.911743923" size="4 4 0.1" material="floor" class="scene_visual"/>
+    <geom name="floor_collision" type="plane" pos="0 0 -0.911743923" size="4 4 0.1" class="scene_collision"/>
+    <!-- table: 1.524 x 0.747 m top, its frame on the floor -->
+    <body name="table" pos="0 -0.44958 -0.911743923">
+      <geom name="tabletop_visual" type="box" pos="0 0 0.7089" size="0.762 0.37338 0.015" material="dark" class="scene_visual"/>
+      <geom name="tabletop_collision" type="box" pos="0 0 0.7089" size="0.762 0.37338 0.015" class="scene_collision"/>
+      <geom name="cloth_top" type="box" pos="0 0 0.7241" size="0.762 0.3734 0.0002" material="cloth" class="scene_visual"/>
+      <geom name="cloth_front" type="box" pos="0 -0.3828 0.5903" size="0.7808 0.0094 0.134" material="cloth_side" class="scene_visual"/>
+      <geom name="cloth_back" type="box" pos="0 0.3828 0.5903" size="0.7808 0.0094 0.134" material="cloth_side" class="scene_visual"/>
+      <geom name="cloth_left" type="box" pos="-0.7714 0 0.5903" size="0.0094 0.3734 0.134" material="cloth_side" class="scene_visual"/>
+      <geom name="cloth_right" type="box" pos="0.7714 0 0.5903" size="0.0094 0.3734 0.134" material="cloth_side" class="scene_visual"/>
+      <geom name="table_leg_0" type="cylinder" pos="-0.687 -0.30338 0.38195" size="0.022 0.30195" material="metal"/>
+      <geom name="table_leg_1" type="cylinder" pos="-0.687 0.30338 0.38195" size="0.022 0.30195" material="metal"/>
+      <geom name="table_leg_2" type="cylinder" pos="0.687 -0.30338 0.38195" size="0.022 0.30195" material="metal"/>
+      <geom name="table_leg_3" type="cylinder" pos="0.687 0.30338 0.38195" size="0.022 0.30195" material="metal"/>
+      <site name="tabletop_centre" pos="0 0 0.7239" size="0.004" group="5"/>
+    </body>
+    <!-- robot stand: a pillar with a top plate; its top (the robot base) at the origin. robots.swap_robot moves it under
+         the arm's base, or removes it (on_stand: false) -->
+    <body name="robot_stand">
+      <geom name="robot_pillar" type="cylinder" pos="0 0 -0.413371961" size="0.061 0.388371961" material="dark"/>
+      <geom name="robot_stand_top_plate" type="cylinder" pos="0 0 -0.0125" size="0.092 0.0125" material="metal"/>
+      <geom name="robot_stand_foot" type="box" pos="0 0 -0.806743923" size="0.27 0.3 0.026" material="metal"/>
+    </body>
+    <!-- scene camera: a calibrated RGB-D camera in front of the table (pose and intrinsics of a 1280x720 D435-class
+         colour stream) -->
+    <camera name="fixed_rgb" pos="-0.03521915 -1.02727279 0.27201406" quat="-0.931399956 -0.363278468 -0.0129081551 -0.0188747598"
+            sensorsize="1 1" resolution="1280 720" focalpixel="905.68512 905.296204" principalpixel="-3.39013672 -5.13412476"/>
+    <camera name="overview" pos="1.75 -2.8 1.3" xyaxes="0.810325897 0.585979471 -0 -0.251625931 0.347962716 0.903109262" fovy="44"/>
+    <camera name="side" pos="2.2 -0.6 0.65" xyaxes="0.10844751 0.994102177 -0 -0.330451345 0.0360492376 0.943134328" fovy="44"/>
+    <!-- gift-box objects -->
+  </worldbody>
+  <contact>
+  </contact>
+</mujoco>

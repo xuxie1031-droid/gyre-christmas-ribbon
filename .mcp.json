@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "gyre-ribbon": {
+      "command": "gyre-ribbon",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "MUJOCO_GL": "egl"
+      }
+    }
+  }
+}

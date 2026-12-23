@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyre Christmas Ribbon: untie the bow and clear the ribbon with your own robot arm</title>
+<meta name="description" content="Ribbon manipulation on a gift box: a code-as-policy program that unties the bow and clears the ribbon, the simulated cell it is validated in, arm adaptation and deployment interfaces.">
+<style>
+  :root { --ink: #1d1d1f; --mute: #5f6368; --line: #e3e3e6; --bg: #ffffff; --card: #f6f6f7; --accent: #b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ececee; --mute: #a0a0a8; --line: #2e2e33; --bg: #111114; --card: #1b1b20; --accent: #ff7a6e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; margin: 48px 0 14px; }
+  p.lead { font-size: 18px; color: var(--mute); max-width: 820px; margin: 0 0 24px; }
+  video { width: 100%; border-radius: 10px; display: block; background: #000; }
+  .cap { color: var(--mute); font-size: 13px; margin: 8px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card b { display: block; margin-bottom: 4px; }
+  .card span { color: var(--mute); font-size: 14px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--mute); font-weight: 600; }
+  a { color: var(--accent); }
+  .links a { margin-right: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gyre Christmas Ribbon: untie the bow and clear the ribbon with your own robot arm</h1>
+  <p class="lead">A code-as-policy program finds the box and the bow in RGB-D, grasps the raised tail, pulls until it
+    feels the knot let go and sweeps the ribbon off the lid. Plain Python on perception and motion primitives, with the
+    simulated cell it is validated in, the tools to bring in your arm, and the interfaces to deploy it.</p>
+  <p class="links"><a href="../README.md">README</a><a href="deploy.md">Deployment</a><a href="reference.md">Technical reference</a><a href="sweep_v2.md">Lid sweep v2</a></p>
+
+  <video src="media/giftbox_grid8x8.mp4" poster="media/grid_poster.jpg" controls autoplay muted loop playsinline></video>
+  <p class="cap">Rendered from simulation, real time: seven arms and one humanoid, eight randomized scenes each. Added
+    for the video only: the cleared ribbon is helped to drop to the table, and the bottom row (Unitree G1 + Sharpa Wave
+    hand, not part of this release) uses a grasp assist and its own hand-tilt rule. Three of that row's sweeps use lid
+    sweep v2, which is included here as an opt-in variant.</p>
+
+  <h2>What is in the repository</h2>
+  <div class="grid">
+    <div class="card"><b>The program</b><span>One Python file: look, grasp the tail, pull with touch, sweep the lid, clean the fingers.</span></div>
+    <div class="card"><b>The twin</b><span>MuJoCo cell with a thin organza ribbon, a tied bow, cameras with calibration error, touch and force.</span></div>
+    <div class="card"><b>Your arm</b><span>A URDF or MJCF plus a JSON config, static gates, then paired episodes next to the reference arm.</span></div>
+    <div class="card"><b>Lid sweep v2 (opt-in)</b><span>Keeps sweeping after a round without progress, looks again before it calls the lid clear, plans each stroke's hand rotation. A/B on six reference-arm scenes: 1–8 % of the lid left covered, against 9–20 %.</span></div>
+    <div class="card"><b>Deployment</b><span>A small driver interface; IK, camera models, self-filter and 21 staged steps come from the package.</span></div>
+  </div>
+
+  <h2>Quick start</h2>
+<pre><code>pip install -e .
+gyre-ribbon check ur5e
+gyre-ribbon batch dra_val10.jsonl ref -j 4
+gyre-ribbon report ref
+SWEEP=v2 gyre-ribbon batch dra_val10.jsonl ref_v2 -j 4  # the opt-in lid sweep variant
+
+gyre-ribbon mcp                                      # MCP server (stdio) for any MCP client; .mcp.json has the entry</code></pre>
+
+  <h2>Reference arms (simulation)</h2>
+  <table>
+    <tr><th>arm + gripper</th><th>config</th><th>mount</th><th>box envelope H / L / rotation</th></tr>
+    <tr><td>UR5e + Robotiq 2F-85 (reference)</td><td><code>ur5e</code></td><td>robot stand</td><td>6.5–18 / 12–26 cm / ±50°</td></tr>
+    <tr><td>Kinova Gen3 + 2F-85</td><td><code>gen3</code></td><td>robot stand</td><td>6.5–18 / 12–26 cm / ±40°</td></tr>
+    <tr><td>xArm7 + 2F-85</td><td><code>xarm7_2f85</code></td><td>robot stand</td><td>6.5–18 / 12–26 cm / ±40°</td></tr>
+    <tr><td>Franka Panda</td><td><code>panda</code></td><td>robot stand</td><td>6.5–18 / 12–26 cm / ±40°</td></tr>
+    <tr><td>i2rt YAM</td><td><code>yam</code></td><td>12 cm pedestal</td><td>6.5–18 / 12–26 cm / ±30°</td></tr>
+    <tr><td>AgileX Piper</td><td><code>piper</code></td><td>10 cm pedestal</td><td>6.5–15 / 12–20 cm / ±40°</td></tr>
+    <tr><td>SO-101</td><td><code>so101</code></td><td>18 cm pedestal</td><td>6.5–15 / 12–22 cm / −30…+45°</td></tr>
+  </table>
+  <p class="cap">What each config adapts, the gate results and the full-episode results are in the README table.
+    These are simulation results, not a guarantee on a real robot.</p>
+</main>
+</body>
+</html>

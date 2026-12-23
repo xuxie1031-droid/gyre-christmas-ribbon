@@ -1,0 +1,557 @@
+{
+ "about": "Box envelope per arm in the twin cell (simulation): L1 IK + wrist camera, L2 untie per level, L3 full episodes of the release program. Nominal box L 16.1, W 10.5, H 9.6 cm. Not a guarantee on a real robot; an arm not listed here has not been validated (robot_import -> compat_check -> acceptance).",
+ "arms": {
+  "ur5e": {
+   "name": "UR5e",
+   "H_cm": [
+    6.5,
+    18.0
+   ],
+   "L_cm": [
+    12.0,
+    26.0
+   ],
+   "yaw_deg": [
+    -50.0,
+    50.0
+   ],
+   "layers_note": {
+    "height": "6.5–18 ✓",
+    "length": "12–26 ✓",
+    "rotation": "−50…+50 ✓ (fixed: +40/+50 were ✗)",
+    "limit": "none found in range"
+   },
+   "full_episodes": {
+    "H18": {
+     "untied": true,
+     "lid_cover": 0.008,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 45.4
+    },
+    "H18L26": {
+     "untied": true,
+     "lid_cover": 0.048,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 46.7
+    },
+    "L26": {
+     "untied": true,
+     "lid_cover": 0.094,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 53.45
+    },
+    "nom": {
+     "untied": true,
+     "lid_cover": 0.062,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 20.25
+    },
+    "yawm40": {
+     "untied": true,
+     "lid_cover": 0.047,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 38.15
+    },
+    "yawp40": {
+     "untied": true,
+     "lid_cover": 0.008,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 31.9
+    }
+   },
+   "full_episodes_note": "release program, one episode per level (nominal, the H / L / rotation extremes, the H x L corner); passed = untied, lid <= 10 % covered, no penetration; sim_stall = the contact solver stopped advancing (simulation artefact; not counted)"
+  },
+  "gen3": {
+   "name": "Gen3",
+   "H_cm": [
+    6.5,
+    18.0
+   ],
+   "L_cm": [
+    12.0,
+    26.0
+   ],
+   "yaw_deg": [
+    -40.0,
+    40.0
+   ],
+   "layers_note": {
+    "height": "6.5–18 ✓",
+    "length": "12–26 ✓",
+    "rotation": "−40…+40 ✓ (fixed: +40 was ✗)",
+    "limit": "none found in range"
+   },
+   "full_episodes": {
+    "H18": {
+     "untied": true,
+     "lid_cover": 0.009,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 43.55
+    },
+    "H18L26": {
+     "untied": true,
+     "lid_cover": 0.046,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 51.7
+    },
+    "L26": {
+     "untied": true,
+     "lid_cover": 0.023,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 43.85
+    },
+    "nom": {
+     "untied": true,
+     "lid_cover": 0.012,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 20.35
+    },
+    "yawm40": {
+     "untied": true,
+     "lid_cover": 0.045,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 36.55
+    },
+    "yawp40": {
+     "untied": true,
+     "lid_cover": 0.009,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 20.25
+    }
+   },
+   "full_episodes_note": "release program, one episode per level (nominal, the H / L / rotation extremes, the H x L corner); passed = untied, lid <= 10 % covered, no penetration; sim_stall = the contact solver stopped advancing (simulation artefact; not counted)"
+  },
+  "xarm7_2f85": {
+   "name": "xArm7 + 2F-85",
+   "H_cm": [
+    6.5,
+    18.0
+   ],
+   "L_cm": [
+    12.0,
+    26.0
+   ],
+   "yaw_deg": [
+    -40.0,
+    40.0
+   ],
+   "layers_note": {
+    "height": "6.5–18 ✓",
+    "length": "12–26 ✓",
+    "rotation": "−40…+40 ✓ (fixed: +40 was ✗)",
+    "limit": "none found in range"
+   },
+   "full_episodes": {
+    "H18": {
+     "untied": true,
+     "lid_cover": 0.03,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 28.1
+    },
+    "H18L26": {
+     "untied": true,
+     "lid_cover": 0.095,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 29.05
+    },
+    "L26": {
+     "untied": true,
+     "lid_cover": 0.05,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 20.3
+    },
+    "nom": {
+     "untied": true,
+     "lid_cover": 0.05,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 31.9
+    },
+    "yawm40": {
+     "untied": true,
+     "lid_cover": 0.014,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 42.05
+    },
+    "yawp40": {
+     "untied": true,
+     "lid_cover": 0.063,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 57.1
+    }
+   },
+   "full_episodes_note": "release program, one episode per level (nominal, the H / L / rotation extremes, the H x L corner); passed = untied, lid <= 10 % covered, no penetration; sim_stall = the contact solver stopped advancing (simulation artefact; not counted)"
+  },
+  "panda": {
+   "name": "Panda",
+   "H_cm": [
+    6.5,
+    18.0
+   ],
+   "L_cm": [
+    12.0,
+    26.0
+   ],
+   "yaw_deg": [
+    -40.0,
+    40.0
+   ],
+   "layers_note": {
+    "height": "6.5–18 ✓ (fixed: 18 was ✗)",
+    "length": "12–26 ✓",
+    "rotation": "−40…+40 ✓ (+40 now read correctly)",
+    "limit": "H18×L26: untie ✓, then SIM_STALL (sim artefact)"
+   },
+   "full_episodes": {
+    "H13": {
+     "untied": true,
+     "lid_cover": 0.065,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 20.25
+    },
+    "H18": {
+     "untied": true,
+     "lid_cover": 0.028,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 21.75
+    },
+    "H18L26": {
+     "untied": true,
+     "lid_cover": null,
+     "valid": null,
+     "passed": null,
+     "status": "sim_stall",
+     "sim_s": 12.75
+    },
+    "H6p5": {
+     "untied": true,
+     "lid_cover": 0.03,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 31.15
+    },
+    "L12": {
+     "untied": true,
+     "lid_cover": 0.165,
+     "valid": true,
+     "passed": false,
+     "status": "lid_covered",
+     "sim_s": 28.8
+    },
+    "L22": {
+     "untied": true,
+     "lid_cover": 0.081,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 27.8
+    },
+    "L26": {
+     "untied": true,
+     "lid_cover": null,
+     "valid": null,
+     "passed": null,
+     "status": "sim_stall",
+     "sim_s": 21.075
+    },
+    "nom": {
+     "untied": true,
+     "lid_cover": 0.091,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 35.0
+    },
+    "yawm20": {
+     "untied": true,
+     "lid_cover": 0.008,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 28.15
+    },
+    "yawm40": {
+     "untied": true,
+     "lid_cover": 0.008,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 29.85
+    },
+    "yawp20": {
+     "untied": true,
+     "lid_cover": 0.014,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 41.7
+    },
+    "yawp40": {
+     "untied": true,
+     "lid_cover": 0.008,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 42.5
+    }
+   },
+   "full_episodes_note": "release program, one episode per level (nominal, the H / L / rotation extremes, the H x L corner); passed = untied, lid <= 10 % covered, no penetration; sim_stall = the contact solver stopped advancing (simulation artefact; not counted)"
+  },
+  "yam": {
+   "name": "YAM",
+   "H_cm": [
+    6.5,
+    18.0
+   ],
+   "L_cm": [
+    12.0,
+    26.0
+   ],
+   "yaw_deg": [
+    -30.0,
+    30.0
+   ],
+   "layers_note": {
+    "height": "6.5–18 ✓",
+    "length": "12–26 ✓",
+    "rotation": "−30…+30 ✓",
+    "limit": "none found (L1's −15…0° was too strict)"
+   },
+   "full_episodes": {
+    "H18": {
+     "untied": true,
+     "lid_cover": 0.037,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 20.35
+    },
+    "H18L26": {
+     "untied": true,
+     "lid_cover": 0.078,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 41.95
+    },
+    "L26": {
+     "untied": true,
+     "lid_cover": 0.13,
+     "valid": true,
+     "passed": false,
+     "status": "lid_covered",
+     "sim_s": 32.05
+    },
+    "nom": {
+     "untied": true,
+     "lid_cover": 0.008,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 33.35
+    },
+    "yawm30": {
+     "untied": true,
+     "lid_cover": 0.043,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 28.3
+    },
+    "yawp30": {
+     "untied": true,
+     "lid_cover": 0.008,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 72.8
+    }
+   },
+   "full_episodes_note": "release program, one episode per level (nominal, the H / L / rotation extremes, the H x L corner); passed = untied, lid <= 10 % covered, no penetration; sim_stall = the contact solver stopped advancing (simulation artefact; not counted)"
+  },
+  "piper": {
+   "name": "Piper",
+   "H_cm": [
+    6.5,
+    15.0
+   ],
+   "L_cm": [
+    12.0,
+    20.0
+   ],
+   "yaw_deg": [
+    -40.0,
+    40.0
+   ],
+   "layers_note": {
+    "height": "6.5–15 ✓",
+    "length": "12–20 ✓ (H13.5×L18 ✓)",
+    "rotation": "−40…+40 ✓ (+40 now read correctly)",
+    "limit": "none found in range; >H15 / >L20 untested"
+   },
+   "full_episodes": {
+    "H13p5L18": {
+     "untied": true,
+     "lid_cover": 0.063,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 40.05
+    },
+    "H15": {
+     "untied": true,
+     "lid_cover": 0.051,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 30.45
+    },
+    "L20": {
+     "untied": true,
+     "lid_cover": 0.103,
+     "valid": true,
+     "passed": false,
+     "status": "lid_covered",
+     "sim_s": 27.95
+    },
+    "nom": {
+     "untied": true,
+     "lid_cover": 0.007,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 62.2
+    },
+    "yawm40": {
+     "untied": true,
+     "lid_cover": 0.008,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 41.85
+    },
+    "yawp40": {
+     "untied": true,
+     "lid_cover": 0.008,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 54.4
+    }
+   },
+   "full_episodes_note": "release program, one episode per level (nominal, the H / L / rotation extremes, the H x L corner); passed = untied, lid <= 10 % covered, no penetration; sim_stall = the contact solver stopped advancing (simulation artefact; not counted)"
+  },
+  "so101": {
+   "name": "SO-101",
+   "H_cm": [
+    6.5,
+    15.0
+   ],
+   "L_cm": [
+    12.0,
+    22.0
+   ],
+   "yaw_deg": [
+    -30.0,
+    45.0
+   ],
+   "layers_note": {
+    "height": "6.5–15",
+    "length": "12–22",
+    "rotation": "−30…+45",
+    "limit": "fixed grasp: s5 sweep untie 16/16 (was 10/16); hand clean not measurable here (ribbon-mesh piercing)"
+   },
+   "full_episodes": {
+    "H13p5L18": {
+     "untied": true,
+     "lid_cover": 0.001,
+     "valid": true,
+     "passed": true,
+     "status": "passed",
+     "sim_s": 29.05
+    },
+    "H15": {
+     "untied": true,
+     "lid_cover": 0.13,
+     "valid": true,
+     "passed": false,
+     "status": "lid_covered",
+     "sim_s": 32.0
+    },
+    "L22": {
+     "untied": true,
+     "lid_cover": null,
+     "valid": null,
+     "passed": null,
+     "status": "sim_stall",
+     "sim_s": 11.65
+    },
+    "nom": {
+     "untied": true,
+     "lid_cover": 0.198,
+     "valid": true,
+     "passed": false,
+     "status": "lid_covered",
+     "sim_s": 35.05
+    },
+    "yawm30": {
+     "untied": true,
+     "lid_cover": null,
+     "valid": null,
+     "passed": null,
+     "status": "sim_stall",
+     "sim_s": 26.3
+    },
+    "yawp45": {
+     "untied": true,
+     "lid_cover": 0.288,
+     "valid": true,
+     "passed": false,
+     "status": "lid_covered",
+     "sim_s": 38.05
+    }
+   },
+   "full_episodes_note": "release program, one episode per level (nominal, the H / L / rotation extremes, the H x L corner); passed = untied, lid <= 10 % covered, no penetration; sim_stall = the contact solver stopped advancing (simulation artefact; not counted)"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "name": "ur5e",
+ "model": "$MENAGERIE/universal_robots_ur5e/ur5e.xml",
+ "arm_joints": [
+  "shoulder_pan_joint",
+  "shoulder_lift_joint",
+  "elbow_joint",
+  "wrist_1_joint",
+  "wrist_2_joint",
+  "wrist_3_joint"
+ ],
+ "gripper": {
+  "type": "attach",
+  "model": "$MENAGERIE/robotiq_2f85/2f85.xml",
+  "attach_site": "attachment_site",
+  "actuator": "fingers_actuator",
+  "closed_ctrl": 255,
+  "open_ctrl": 0,
+  "pinch_body": "base"
+ },
+ "fingers": [
+  "left_pad",
+  "right_pad"
+ ],
+ "pads": {
+  "names": {
+   "left": [
+    "left_pad1",
+    "left_pad2"
+   ],
+   "right": [
+    "right_pad1",
+    "right_pad2"
+   ]
+  }
+ },
+ "tcp": {
+  "site": "pinch"
+ },
+ "hand_root": "wrist_3_link",
+ "home_q": [
+  -1.571,
+  -1.571,
+  1.571,
+  -1.571,
+  -1.571,
+  0
+ ],
+ "wrist_camera": "reference",
+ "mount": {
+  "yaw_deg": 0.0
+ }
+}

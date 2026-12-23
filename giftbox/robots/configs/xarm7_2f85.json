@@ -1,0 +1,52 @@
+{
+ "name": "xarm7_2f85",
+ "model": "$MENAGERIE/ufactory_xarm7/xarm7_nohand.xml",
+ "arm_joints": [
+  "joint1",
+  "joint2",
+  "joint3",
+  "joint4",
+  "joint5",
+  "joint6",
+  "joint7"
+ ],
+ "gripper": {
+  "type": "attach",
+  "model": "$MENAGERIE/robotiq_2f85/2f85.xml",
+  "attach_site": "attachment_site",
+  "actuator": "fingers_actuator",
+  "closed_ctrl": 255,
+  "open_ctrl": 0,
+  "pinch_body": "base"
+ },
+ "fingers": [
+  "left_pad",
+  "right_pad"
+ ],
+ "pads": {
+  "names": {
+   "left": [
+    "left_pad1",
+    "left_pad2"
+   ],
+   "right": [
+    "right_pad1",
+    "right_pad2"
+   ]
+  }
+ },
+ "hand_root": "link7",
+ "home_q": [
+  0,
+  -0.247,
+  0,
+  0.909,
+  0,
+  1.156,
+  0
+ ],
+ "wrist_camera": "reference",
+ "mount": {
+  "yaw_deg": -90.0
+ }
+}

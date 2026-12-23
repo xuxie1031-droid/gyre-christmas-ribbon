@@ -1,0 +1,55 @@
+{
+ "name": "gen3",
+ "model": "$MENAGERIE/kinova_gen3/gen3.xml",
+ "arm_joints": [
+  "joint_1",
+  "joint_2",
+  "joint_3",
+  "joint_4",
+  "joint_5",
+  "joint_6",
+  "joint_7"
+ ],
+ "gripper": {
+  "type": "attach",
+  "model": "$MENAGERIE/robotiq_2f85/2f85.xml",
+  "attach_site": "pinch_site",
+  "actuator": "fingers_actuator",
+  "closed_ctrl": 255,
+  "open_ctrl": 0,
+  "pinch_body": "base"
+ },
+ "fingers": [
+  "left_pad",
+  "right_pad"
+ ],
+ "pads": {
+  "names": {
+   "left": [
+    "left_pad1",
+    "left_pad2"
+   ],
+   "right": [
+    "right_pad1",
+    "right_pad2"
+   ]
+  }
+ },
+ "tcp": {
+  "site": "pinch"
+ },
+ "hand_root": "bracelet_link",
+ "home_q": [
+  0,
+  0.262,
+  3.142,
+  -2.269,
+  0,
+  0.96,
+  1.571
+ ],
+ "wrist_camera": "reference",
+ "mount": {
+  "yaw_deg": -90.0
+ }
+}

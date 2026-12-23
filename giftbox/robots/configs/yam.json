@@ -1,0 +1,63 @@
+{
+ "name": "yam",
+ "model": "$MENAGERIE/i2rt_yam/yam.xml",
+ "arm_joints": [
+  "joint1",
+  "joint2",
+  "joint3",
+  "joint4",
+  "joint5",
+  "joint6"
+ ],
+ "gripper": {
+  "type": "parallel",
+  "joints": [
+   "left_finger",
+   "right_finger"
+  ],
+  "open_m": 0.0375,
+  "squeeze_N": 10.0,
+  "force": 50.0
+ },
+ "fingers": [
+  "lf_down",
+  "rf_down"
+ ],
+ "hand_root": "link_6",
+ "home_q": [
+  0,
+  1.047,
+  1.047,
+  0,
+  0,
+  0
+ ],
+ "wrist_camera": {
+  "reference": true,
+  "shift": [
+   0.04,
+   0,
+   -0.06
+  ]
+ },
+ "mount": {
+  "xyz": [
+   -0.05,
+   -0.12,
+   -0.06784392
+  ],
+  "yaw_deg": -90.0,
+  "on_stand": false
+ },
+ "capture": {
+  "xyz": [
+   -0.09531590383237251,
+   -0.4298376198603533,
+   0.14215608000000002
+  ]
+ },
+ "approach": "fingers",
+ "policy": {
+  "grasp_dz_mm": 6.0
+ }
+}

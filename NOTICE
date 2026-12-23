@@ -1,0 +1,6 @@
+Gyre Christmas Ribbon
+Copyright 2026 Holocosm AI, Inc.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Robot and gripper models are not included; they load from MuJoCo Menagerie, each under its own license.
+The Panda description in giftbox/robots/configs/panda/ is adapted from Drake's Franka description (see README, Third-party models).

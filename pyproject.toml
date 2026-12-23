@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gyre-christmas-ribbon"
+version = "0.2.0"
+description = "Untie the bow and clear the ribbon off a gift box with your own robot arm: a code-as-policy program, its simulated cell, arm adaptation and deployment interfaces (command: gyre-ribbon; Python package: giftbox)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Holocosm AI, Inc."}]
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+requires-python = ">=3.11"
+dependencies = ["mujoco==4.1.0", "numpy>=1.26", "scipy>=1.11", "imageio>=2.31"]
+
+[project.scripts]
+gyre-ribbon = "giftbox.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["giftbox*"]
+
+[tool.setuptools.package-data]
+giftbox = ["sim/cell/*.xml", "robots/configs/*.json", "robots/configs/*/*", "robots/calib.json", "scenes/data/*",
+           "evaluate/arm_boundary.json"]

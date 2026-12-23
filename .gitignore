@@ -1,0 +1,6 @@
+__pycache__/
+*.egg-info/
+out/
+deploy_*/
+giftbox/sim/cell/scene_full_*.xml
+MUJOCO_LOG.TXT
